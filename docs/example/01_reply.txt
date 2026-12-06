@@ -1,0 +1,41 @@
+```
+[1] surprised shout
+ML: ഡാ! നീ എന്താ ഇവിടെ ചെയ്യുന്നേ?
+MG: daa! nee enthaa ivide cheyyunne?
+EN: hey! you what here doing?
+
+[2] slightly happy
+ML: അത് ഞാനും ചോദിക്കാൻ ഇരിക്കുവാർന്നു.
+MG: athu njaanum chodikkaan irikkuvaarnnu.
+EN: that I-too to-ask was-about-to.
+
+[3] angry
+ML: ഈ കാട് അപകടമാ. വീട്ടിൽ പോ.
+MG: ee kaadu apakadamaa. veettil po.
+EN: this forest dangerous-is. at-home go.
+
+[4] very happy
+ML: എനിക്ക് ഒന്നിനേം പേടിയില്ല!
+MG: enikku onninem pediyilla!
+EN: to-me anything no-fear!
+
+[5] neutral
+ML: നീ ഒരു വല്ലാത്ത പിള്ളേര് തന്നെ, അറിയോ?
+MG: nee oru vallaatha pillheru thanne, ariyo?
+EN: you a strange kid indeed, know?
+
+[6] happy
+ML: എന്റെ പേര് മീനു. നിന്റെ പേരെന്താ?
+MG: ente peru meenu. ninte perenthaa?
+EN: my name Meenu. your name-what?
+
+[7] neutral
+ML: അർജുൻ. വാ, നമുക്ക് പോവാം.
+MG: arjun. vaa, namukku povaam.
+EN: Arjun. come, we-shall go.
+
+[8] fearful shout
+ML: എന്നെ കാത്ത് നിക്കടാ!
+MG: enne kaathu nikkadaa!
+EN: me waiting stand-hey!
+```

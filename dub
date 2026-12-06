@@ -1,0 +1,41 @@
+#!/bin/bash
+# Malayalam anime dub pipeline. Run ./dub with no arguments for help.
+set -euo pipefail
+cd "$(dirname "$0")"
+export HF_HUB_DISABLE_XET=1
+export PATH="/opt/homebrew/opt/ffmpeg-full/bin:/opt/homebrew/bin:$PATH"
+export PYTHONWARNINGS=ignore
+export TOKENIZERS_PARALLELISM=false
+export TQDM_DISABLE=1
+
+AUDIO=envs/audio/bin/python
+TTS=envs/tts/bin/python
+
+cmd=${1:-help}; shift || true
+case "$cmd" in
+  prep)    $AUDIO -m pipeline.prep "$@" ;;
+  name)    $AUDIO -m pipeline.name "$@" ;;
+  gemini)  $AUDIO -m pipeline.gemini "$@" ;;
+  ingest)  $AUDIO -m pipeline.ingest "$@" ;;
+  voice)   $TTS   -m pipeline.tts "$@" ;;
+  finish)  $AUDIO -m pipeline.finish "$@" ;;
+  render)  ep=$1; shift
+           rng=""; for arg in "$@"; do case $arg in --range=*) rng="--range=${arg#--range=}";; esac; done
+           $TTS -m pipeline.tts "$ep" $rng
+           $AUDIO -m pipeline.crop "$ep"
+           $AUDIO -m pipeline.finish "$ep" "$@" ;;
+  crop)    $AUDIO -m pipeline.crop "$@" ;;
+  *) cat <<'EOF'
+Malayalam dub — steps for one episode:
+
+  1. ./dub prep VIDEO SUBS.srt --show example [--keep 0:00-1:30,22:10-23:40]
+        split voices/music, read subtitles, tell voices apart  → episodes/EP/speakers.md
+  2. ./dub name EP SPK_01=Arjun SPK_02=Meenu …       name the voices (remembered for next episodes)
+  3. ./dub gemini EP                                 → episodes/EP/gemini/01_prompt.txt …  paste into Gemini
+     save replies as episodes/EP/gemini/01_reply.txt …
+  4. ./dub ingest EP                                 check the replies (writes fix_prompt.txt if needed)
+  5. ./dub render EP [--range=2:00-4:00] [--burn]    voices + timing + karaoke + mix → episodes/EP/out/
+  6. ./dub gemini EP --shorten                       if some lines were too long; paste, save reply, ingest, render again
+EOF
+  ;;
+esac

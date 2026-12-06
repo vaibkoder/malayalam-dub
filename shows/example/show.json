@@ -1,0 +1,19 @@
+{
+ "title": "Example (synthetic test episode)",
+ "characters": {
+  "Arjun": {
+   "about": "teenage boy, gruff but kind",
+   "speech": "short, blunt",
+   "voice": "Arjun",
+   "color": "#9FC8FF"
+  },
+  "Meenu": {
+   "about": "10-year-old girl, fearless and cheeky",
+   "speech": "excited, playful",
+   "voice": "Kili",
+   "pitch": 2,
+   "pace": 1.05,
+   "color": "#FFB3E1"
+  }
+ }
+}

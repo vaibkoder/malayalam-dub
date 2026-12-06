@@ -1,0 +1,30 @@
+# Python environments and caches
+envs/
+__pycache__/
+*.pyc
+
+# Downloaded models
+models/
+
+# Per-episode working data: source video/subtitles, separated audio, translations, renders
+episodes/
+examples/fake/
+examples/voices/
+
+# Voice prints are biometric data derived from real voice actors — never commit them
+shows/*/voices.json
+
+# Media
+*.wav
+*.flac
+*.mp3
+*.mkv
+*.mp4
+*.srt
+*.ass
+*.ckpt
+*.npz
+
+# Logs and OS files
+*.log
+.DS_Store

@@ -1,0 +1,13 @@
+# envs/audio — separation, speaker clustering, alignment, prosody, mixing (Python 3.11, Apple Silicon)
+numpy==2.4.6
+scipy==1.17.1
+librosa==0.11.0
+soundfile==0.14.0
+pysubs2==1.8.1
+torch==2.15.0
+torchaudio==2.11.1
+pyannote.audio==4.1.1
+mlx-audio-separator==0.1.20
+praat-parselmouth==0.4.7
+uharfbuzz==0.57.0
+ctc-forced-aligner @ git+https://github.com/MahmoudAshraf97/ctc-forced-aligner.git@277720ff832f6ec92bc97e32c7a6eda5dc466277
